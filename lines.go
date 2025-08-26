@@ -58,6 +58,10 @@ type Lines struct {
 	Lines  []Line    // Lines to draw in plot.
 	XDim   vg.Length // X dimension of saved plot, use default if 0.
 	YDim   vg.Length // Y dimension of saved plot, use default if 0.
+	XMin   float64   // minimum x value, use value range if equal to XMax.
+	XMax   float64   // maximum x value, use value range if equal to XMin.
+	YMin   float64   // minimum y value, use value range if equal to YMax.
+	YMax   float64   // maximum y value, use value range if equal to YMin.
 }
 
 // MakeLinePlot generates the line plot.
@@ -72,6 +76,15 @@ func MakeLinePlot(lines Lines, fileNames ...string) error {
 			return fmt.Errorf("line plot '%s': %w", lines.Lines[i].Label, err)
 		}
 	}
+	if lines.XMin != lines.XMax {
+		p.X.Min = lines.XMin
+		p.X.Max = lines.XMax
+	}
+	if lines.YMin != lines.YMax {
+		p.Y.Min = lines.YMin
+		p.Y.Max = lines.YMax
+	}
+
 	xDim, yDim := lines.XDim, lines.YDim
 	if xDim == 0 {
 		xDim = 15 * vg.Centimeter

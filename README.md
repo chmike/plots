@@ -38,3 +38,5 @@ The following plot shows that one can easily select a sub-time range to display 
 the plot.
 
 ![Sub-range spike plot.](images/poissonSpikeSubPlot.png)
+
+## Heat map plot

@@ -56,6 +56,8 @@ type Lines struct {
 	XLabel string    // X axis label, none if empty.
 	YLabel string    // Y axis label, none if empty.
 	Lines  []Line    // Lines to draw in plot.
+	GridX  bool      // Show X grid.
+	GridY  bool      // Show Y grid.
 	XDim   vg.Length // X dimension of saved plot, use default if 0.
 	YDim   vg.Length // Y dimension of saved plot, use default if 0.
 	XMin   float64   // minimum x value, use value range if equal to XMax.
@@ -70,6 +72,15 @@ func MakeLinePlot(lines Lines, fileNames ...string) error {
 	p.Title.Text = lines.Title
 	p.X.Label.Text = lines.XLabel
 	p.Y.Label.Text = lines.YLabel
+	if lines.GridX || lines.GridY {
+		grid := plotter.NewGrid()
+		if !lines.GridY {
+			grid.Vertical.Width = 0
+		} else if !lines.GridX {
+			grid.Horizontal.Width = 0
+		}
+		p.Add(grid)
+	}
 	for i := range lines.Lines {
 		err := Add(p, lines.Lines[i])
 		if err != nil {

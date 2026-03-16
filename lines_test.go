@@ -116,3 +116,43 @@ func TestLinePlot3(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestLinePlot4(t *testing.T) {
+	os.MkdirAll("tests", 0666)
+	var cosXYs, sinXYs plotter.XYs
+	for x := -math.Pi; x < math.Pi; x += 2 * math.Pi / 256. {
+		cosXYs = append(cosXYs, plotter.XY{X: x, Y: math.Cos(x)})
+		sinXYs = append(sinXYs, plotter.XY{X: x, Y: math.Sin(x)})
+	}
+	lines := Lines{
+		Title: "lines example 3",
+		Lines: []Line{
+			{
+				Points: plotter.XYs{
+					{X: -math.Pi, Y: 0},
+					{X: math.Pi, Y: 0},
+				},
+				Dashes: Dashes.Id(0),
+			},
+			{
+				Label:  "Sin",
+				Points: sinXYs,
+				Color:  DarkColors.Id(1),
+			},
+			{
+				Label:  "Cos",
+				Points: cosXYs,
+				Color:  DarkColors.Id(2),
+			},
+		},
+	}
+	lines.Legend.Top = true
+	lines.Legend.Left = false
+	lines.Legend.Padding = 2 * vg.Millimeter // space inside the legend
+	lines.Legend.XOffs = -5 * vg.Millimeter  // horizontal shift to the left
+	lines.Legend.YOffs = -2 * vg.Millimeter  // horizontal shift to the top
+	err := MakeLinePlot(lines, "tests/linePlot4.png", "tests/linePlot4.svg")
+	if err != nil {
+		t.Fatal(err)
+	}
+}

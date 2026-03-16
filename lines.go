@@ -52,23 +52,43 @@ type Line struct {
 
 // Lines is a set of lines to be drawn.
 type Lines struct {
-	Title  string    // Line plot title.
-	XLabel string    // X axis label, none if empty.
-	YLabel string    // Y axis label, none if empty.
-	Lines  []Line    // Lines to draw in plot.
-	GridX  bool      // Show X grid.
-	GridY  bool      // Show Y grid.
-	XDim   vg.Length // X dimension of saved plot, use default if 0.
-	YDim   vg.Length // Y dimension of saved plot, use default if 0.
-	XMin   float64   // minimum x value, use value range if equal to XMax.
-	XMax   float64   // maximum x value, use value range if equal to XMin.
-	YMin   float64   // minimum y value, use value range if equal to YMax.
-	YMax   float64   // maximum y value, use value range if equal to YMin.
+	Title  string      // Line plot title.
+	XLabel string      // X axis label, none if empty.
+	YLabel string      // Y axis label, none if empty.
+	Lines  []Line      // Lines to draw in plot.
+	GridX  bool        // Show X grid.
+	GridY  bool        // Show Y grid.
+	XDim   vg.Length   // X dimension of saved plot, use default if 0.
+	YDim   vg.Length   // Y dimension of saved plot, use default if 0.
+	XMin   float64     // minimum x value, use value range if equal to XMax.
+	XMax   float64     // maximum x value, use value range if equal to XMin.
+	YMin   float64     // minimum y value, use value range if equal to YMax.
+	YMax   float64     // maximum y value, use value range if equal to YMin.
+	Legend plot.Legend // Legend.
 }
 
 // MakeLinePlot generates the line plot.
 func MakeLinePlot(lines Lines, fileNames ...string) error {
 	p := plot.New()
+	if lines.Legend.Left {
+		p.Legend.Left = lines.Legend.Left
+	}
+	p.Legend.Top = lines.Legend.Top
+	p.Legend.Left = lines.Legend.Left
+	p.Legend.Padding = lines.Legend.Padding
+	p.Legend.XOffs = lines.Legend.XOffs
+	p.Legend.YOffs = lines.Legend.YOffs
+	if lines.Legend.ThumbnailWidth != 0 {
+		p.Legend.ThumbnailWidth = lines.Legend.ThumbnailWidth
+	}
+	p.Legend.TextStyle.Color = lines.Legend.TextStyle.Color
+	p.Legend.TextStyle.Rotation = lines.Legend.TextStyle.Rotation
+	p.Legend.TextStyle.XAlign = lines.Legend.TextStyle.XAlign
+	p.Legend.TextStyle.YAlign = lines.Legend.TextStyle.YAlign
+	if lines.Legend.TextStyle.Font.Typeface != "" {
+		p.Legend.TextStyle.Font = lines.Legend.TextStyle.Font
+	}
+
 	p.Title.Text = lines.Title
 	p.X.Label.Text = lines.XLabel
 	p.Y.Label.Text = lines.YLabel
